@@ -4,8 +4,12 @@ A minimal Pomodoro timer with daily session tracking. Built for showing up — o
 
 ## Features
 
-- **25-minute focus / 5-minute break** Pomodoro cycles
+- **Custom focus & break durations** — configure intervals in settings (default 25 / 5 min)
+- **Task labels** — tag each focus block with what you're working on
 - **Start, pause, and reset** with a circular progress ring
+- **Accurate timing** — timestamp-based countdown that stays correct when the tab is backgrounded
+- **Browser notifications** — get alerted when a block finishes (optional)
+- **Auto-start break** — optionally begin your break timer automatically after focus
 - **Daily stats** — total focus time and sessions completed today
 - **Session history** — recent blocks saved in your browser
 - **Dark mode** — follows system preference or toggle manually
@@ -57,7 +61,8 @@ git push -u origin main
 
 - Vanilla HTML, CSS, JavaScript
 - [DM Sans](https://fonts.google.com/specimen/DM+Sans) via Google Fonts
-- `localStorage` for session persistence
+- `localStorage` for sessions and settings
+- Web Notifications API for completion alerts
 
 ## License
 

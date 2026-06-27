@@ -17,9 +17,14 @@
         <span class="brand-icon" aria-hidden="true">◉</span>
         <h1>Focus Desk</h1>
       </div>
-      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
-        <span class="theme-icon">☀</span>
-      </button>
+      <div class="header-actions">
+        <button id="settingsToggle" class="icon-btn" aria-label="Open settings" title="Settings">
+          <span aria-hidden="true">⚙</span>
+        </button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <span class="theme-icon">☀</span>
+        </button>
+      </div>
     </header>
 
     <main class="main">
@@ -38,6 +43,18 @@
             <span id="timeDisplay" class="time">25:00</span>
             <span id="modeLabel" class="mode-label">Ready to focus</span>
           </div>
+        </div>
+
+        <div class="task-field">
+          <label for="taskLabel" class="task-label">Working on</label>
+          <input
+            type="text"
+            id="taskLabel"
+            class="task-input"
+            placeholder="What are you focusing on?"
+            maxlength="80"
+            autocomplete="off"
+          >
         </div>
 
         <div class="controls">
@@ -70,6 +87,36 @@
     </footer>
   </div>
 
+  <div id="settingsBackdrop" class="settings-backdrop" aria-hidden="true"></div>
+  <aside id="settingsPanel" class="settings-panel" aria-label="Settings" aria-hidden="true">
+    <div class="settings-header">
+      <h2>Settings</h2>
+      <button id="settingsClose" class="icon-btn" aria-label="Close settings">✕</button>
+    </div>
+    <form id="settingsForm" class="settings-form">
+      <div class="form-group">
+        <label for="focusMinutes">Focus duration (minutes)</label>
+        <input type="number" id="focusMinutes" min="1" max="120" value="25" required>
+      </div>
+      <div class="form-group">
+        <label for="breakMinutes">Break duration (minutes)</label>
+        <input type="number" id="breakMinutes" min="1" max="60" value="5" required>
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" id="autoStartBreak">
+        <label for="autoStartBreak">Auto-start break after focus</label>
+      </div>
+      <div class="form-group form-check">
+        <input type="checkbox" id="notificationsEnabled" checked>
+        <label for="notificationsEnabled">Browser notifications</label>
+        <p id="notificationHint" class="form-hint"></p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Save settings</button>
+    </form>
+  </aside>
+
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
